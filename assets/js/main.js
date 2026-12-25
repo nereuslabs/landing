@@ -16,39 +16,32 @@ const ROADMAP_PHASES = [
   },
   {
     phase: "Phase 1",
-    title: "State machine & event loop",
-    status: "IN DEVELOPMENT",
-    statusClass: "status-chip-development",
-    summary: "Algebraic learning state enum defined in src/engine; deterministic transition loop in active development."
+    title: "Modular workspace & terminal MVP",
+    status: "SHIPPED",
+    statusClass: "status-chip-shipped",
+    flagship: true,
+    summary: "v0.2.0 introduced the Rust workspace, terminal cockpit, learning state machine, and Wasmtime exercise runner."
   },
   {
     phase: "Phase 2",
-    title: "Async LLM client",
-    status: "IN DEVELOPMENT",
-    statusClass: "status-chip-development",
-    summary: "LLMClient trait and offline stub verified in code; live streaming network clients planned."
+    title: "Local inference & advanced agents",
+    status: "SHIPPED",
+    statusClass: "status-chip-shipped",
+    summary: "v0.3.0 added static Rust code inspection, local LLM inference, and the Librarian and Adversary agents."
   },
   {
     phase: "Phase 3",
-    title: "The four agents with real logic",
-    status: "IN DEVELOPMENT",
-    statusClass: "status-chip-development",
-    summary: "Diagnostic, Coach, Tutor, and Examiner structs scaffolded; implementing dynamic Socratic probing logic."
+    title: "Distributed collaboration & voice cockpit",
+    status: "PLANNED",
+    statusClass: "status-chip-planned",
+    summary: "Targets include a rust-analyzer bridge for compiler diagnostics, distributed agent collaboration, and voice interaction."
   },
   {
     phase: "Phase 4",
-    title: "Ratatui cockpit with split-pane streaming",
+    title: "Enterprise hardening",
     status: "PLANNED",
     statusClass: "status-chip-planned",
-    summary: "Keyboard-driven terminal UI with live roadmap tree, challenge buffer, and streaming Socratic feed."
-  },
-  {
-    phase: "Phase 5",
-    title: "WASM code-check sandbox (wasmtime)",
-    status: "PLANNED",
-    statusClass: "status-chip-planned",
-    flagship: true,
-    summary: "In-memory WebAssembly isolation sandbox executing learner code safely and passing real compiler/test output to the Examiner."
+    summary: "Planned work includes team management, progress analytics, and integration with enterprise Git repositories."
   }
 ];
 

@@ -36,7 +36,7 @@
   <rect x="64" y="64" width="1070" height="60" fill="#9ccbdd" stroke="#04202b" stroke-width="6"/>
   <text x="100" y="102" class="text-mono" font-size="20" fill="#04202b">NEREUS // TERMINAL AI MENTOR IN RUST</text>
   <rect x="940" y="76" width="160" height="36" fill="#04202b"/>
-  <text x="965" y="100" class="text-mono" font-size="16" fill="#5fd1c4">v0.2 · ALPHA</text>
+  <text x="1020" y="100" text-anchor="middle" class="text-mono" font-size="16" fill="#5fd1c4">v0.3.0 · ALPHA</text>
 
   <!-- Overlapping Headline Strips -->
   <!-- Strip 1: Abyss Ink -->
