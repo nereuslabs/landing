@@ -229,22 +229,21 @@ function stepPipeline() {
 document.addEventListener("DOMContentLoaded", () => {
   renderRoadmap();
 
-  // Check reduced motion
+  const pauseBtn = document.getElementById("term-pause-btn");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (prefersReducedMotion) {
-    // Show static final frame
     renderTerminalFrame(TERMINAL_FRAMES.length - 1);
-    const pauseBtn = document.getElementById("term-pause-btn");
-    if (pauseBtn) pauseBtn.textContent = "STATIC";
-  } else {
-    renderTerminalFrame(0);
-    termTimer = setTimeout(runTerminalLoop, 3500);
-    setInterval(stepPipeline, 2000);
+    if (pauseBtn) {
+      pauseBtn.textContent = "STATIC";
+      pauseBtn.removeAttribute("aria-label");
+      pauseBtn.disabled = true;
+    }
+    return;
   }
 
-  const pauseBtn = document.getElementById("term-pause-btn");
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", toggleTerminalPause);
-  }
+  renderTerminalFrame(0);
+  termTimer = setTimeout(runTerminalLoop, 3500);
+  setInterval(stepPipeline, 2000);
+  pauseBtn?.addEventListener("click", toggleTerminalPause);
 });
