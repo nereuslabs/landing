@@ -222,22 +222,35 @@ function stepPipeline() {
 document.addEventListener("DOMContentLoaded", () => {
   renderRoadmap();
 
-  // Check reduced motion
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (prefersReducedMotion) {
-    // Show static final frame
-    renderTerminalFrame(TERMINAL_FRAMES.length - 1);
-    const pauseBtn = document.getElementById("term-pause-btn");
-    if (pauseBtn) pauseBtn.textContent = "STATIC";
-  } else {
-    renderTerminalFrame(0);
-    termTimer = setTimeout(runTerminalLoop, 3500);
-    setInterval(stepPipeline, 2000);
-  }
-
   const pauseBtn = document.getElementById("term-pause-btn");
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", toggleTerminalPause);
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pipelineTimer;
+
+  function syncMotionPreference() {
+    clearTimeout(termTimer);
+    clearInterval(pipelineTimer);
+
+    if (motionPreference.matches) {
+      renderTerminalFrame(TERMINAL_FRAMES.length - 1);
+      if (pauseBtn) {
+        pauseBtn.textContent = "STATIC";
+        pauseBtn.removeAttribute("aria-label");
+        pauseBtn.disabled = true;
+      }
+      return;
+    }
+
+    renderTerminalFrame(termFrameIndex);
+    if (pauseBtn) {
+      pauseBtn.textContent = termPaused ? "PLAY" : "PAUSE";
+      pauseBtn.setAttribute("aria-label", "Pause or replay demo");
+      pauseBtn.disabled = false;
+    }
+    if (!termPaused) termTimer = setTimeout(runTerminalLoop, 3500);
+    pipelineTimer = setInterval(stepPipeline, 2000);
   }
+
+  pauseBtn?.addEventListener("click", toggleTerminalPause);
+  motionPreference.addEventListener("change", syncMotionPreference);
+  syncMotionPreference();
 });

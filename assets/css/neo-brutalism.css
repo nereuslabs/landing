@@ -464,8 +464,11 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   padding: 3px 8px;
   font-size: 12px;
   font-weight: 800;
-  cursor: pointer;
   text-transform: uppercase;
+}
+
+.terminal-control-btn:enabled {
+  cursor: pointer;
 }
 
 .terminal-window-body {
