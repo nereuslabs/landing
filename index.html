@@ -10,7 +10,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Nereus — Terminal AI Programming Mentor">
-  <meta property="og:description" content="The AI that won't do your homework. Socratic hints, an adaptive roadmap, and code verification in an isolated sandbox.">
+  <meta property="og:description" content="A terminal-based Rust programming mentor with Socratic hints, an adaptive roadmap, and a WebAssembly exercise runner.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nereuslabs.github.io/landing/">
   <meta property="og:image" content="assets/og-image.svg">
@@ -35,9 +35,7 @@
 
       <nav class="nav-menu" aria-label="Primary navigation">
         <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#sandbox" class="nav-link">
-          Sandbox <span class="status-chip status-chip-planned" style="font-size: 10px; padding: 1px 5px; margin-left: 4px;">SOON</span>
-        </a>
+        <a href="#sandbox" class="nav-link">Sandbox</a>
         <a href="#roadmap" class="nav-link">Roadmap</a>
       </nav>
 
@@ -86,12 +84,12 @@
                 Read the architecture
               </a>
               <a href="#sandbox" style="font-weight: 800; font-size: 15px; margin-left: 8px;">
-                See what's coming →
+                See how code checks work →
               </a>
             </div>
 
             <div>
-              <span class="hero-status-tag">v0.2 · early alpha · MIT · built in public</span>
+              <span class="hero-status-tag">v0.3.0 · early alpha · MIT · built in public</span>
             </div>
           </div>
         </div>
@@ -214,7 +212,7 @@
         </div>
 
         <div>
-          <a href="#sandbox" style="font-size: 16px; font-weight: 800;">Next: a real sandbox →</a>
+          <a href="#sandbox" style="font-size: 16px; font-weight: 800;">Explore the sandbox →</a>
         </div>
       </div>
     </section>
@@ -226,16 +224,16 @@
       <div class="sheet-container">
 
         <div style="margin-bottom: 16px;">
-          <span class="status-chip status-chip-planned">PLANNED · ROADMAP PHASE 5</span>
+          <span class="status-chip status-chip-shipped">WASMTIME RUNNER SHIPPED</span>
         </div>
 
-        <h2 class="section-head-title">Your code runs in a box. Not on your machine.</h2>
+        <h2 class="section-head-title">How Nereus checks Rust exercises.</h2>
 
         <p class="sandbox-desc">
-          We are planning an in-memory WebAssembly execution sandbox using wasmtime. Your exercise code will be compiled and executed in complete isolation. Real compiler diagnostics and test output feed straight back into the Examiner for honest scoring and Socratic guidance.
+          The WebAssembly runner uses local rustc to compile Rust exercises. Wasmtime then runs the compiled guest in memory with limits on instructions and guest memory.
         </p>
 
-        <!-- Stepped Pipeline Diagram -->
+        <p>Illustrative code-check pipeline</p>
         <div class="pipeline-diagram">
           <div class="pipeline-flex">
             <div id="step-code" class="pipeline-node">YOUR CODE</div>
@@ -256,31 +254,29 @@
           </div>
         </div>
 
-        <!-- Today vs Next Mini-Comparison -->
+        <!-- Execution Paths -->
         <div class="today-next-grid">
           <div class="today-next-slip">
             <div class="today-next-title">
-              <span>Today in Code</span>
-              <span class="status-chip status-chip-development">IN DEVELOPMENT</span>
+              <span>Wasmtime Runner</span>
             </div>
             <p style="font-size: 15px; font-weight: 600; line-height: 1.45;">
-              Domain models, learning-state enum, and agent interfaces are defined in the repository. The Examiner uses placeholder evaluations; no learner code is executed yet.
+              Rust builds require rustc and the wasm32-wasip1 target. If either is missing, the runner can return a fallback result without running the exercise.
             </p>
           </div>
 
           <div class="today-next-slip">
             <div class="today-next-title">
-              <span>Next Milestone</span>
-              <span class="status-chip status-chip-planned">PLANNED</span>
+              <span>Other Execution Paths</span>
             </div>
             <p style="font-size: 15px; font-weight: 600; line-height: 1.45;">
-              In-memory WASM execution sandbox (Phase 5). Your code runs safely in a containerized wasmtime runtime, returning real test assertions to the mentor.
+              The v0.3.0 CLI starts with a mock runner. The separate native runner compiles and executes locally, outside the Wasmtime guest.
             </p>
           </div>
         </div>
 
         <div>
-          <div class="sandbox-mono-specs">runtime: wasmtime // execution: in-memory // roadmap: phase 5</div>
+          <div class="sandbox-mono-specs">guest runtime: wasmtime // Rust target: wasm32-wasip1</div>
         </div>
 
         <div>
@@ -332,8 +328,8 @@
 
           <div class="ledger-row">
             <div class="ledger-key">WASM Sandbox</div>
-            <div class="ledger-val">In-memory execution via wasmtime to compile and run code safely away from the host system.</div>
-            <div><span class="status-chip status-chip-planned">PLANNED</span></div>
+            <div class="ledger-val">Local Rust compilation and in-memory WebAssembly execution with instruction and guest-memory limits.</div>
+            <div><span class="status-chip status-chip-shipped">SHIPPED</span></div>
           </div>
         </div>
       </div>
@@ -375,7 +371,7 @@
       <div class="sheet-container">
         <h2 class="section-head-title">Where Nereus is headed.</h2>
         <p style="font-size: 18px; font-weight: 700; max-width: 700px; margin-bottom: 24px;">
-          The voyage route: verified against actual repository code and architectural milestones.
+          Release milestones and planned work from the <a href="https://github.com/nereuslabs/nereus/blob/develop/docs/ROADMAP.md">project roadmap</a>.
         </p>
 
         <!-- Data-Driven Roadmap Container -->
