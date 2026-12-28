@@ -230,20 +230,34 @@ document.addEventListener("DOMContentLoaded", () => {
   renderRoadmap();
 
   const pauseBtn = document.getElementById("term-pause-btn");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pipelineTimer;
 
-  if (prefersReducedMotion) {
-    renderTerminalFrame(TERMINAL_FRAMES.length - 1);
-    if (pauseBtn) {
-      pauseBtn.textContent = "STATIC";
-      pauseBtn.removeAttribute("aria-label");
-      pauseBtn.disabled = true;
+  function syncMotionPreference() {
+    clearTimeout(termTimer);
+    clearInterval(pipelineTimer);
+
+    if (motionPreference.matches) {
+      renderTerminalFrame(TERMINAL_FRAMES.length - 1);
+      if (pauseBtn) {
+        pauseBtn.textContent = "STATIC";
+        pauseBtn.removeAttribute("aria-label");
+        pauseBtn.disabled = true;
+      }
+      return;
     }
-    return;
+
+    renderTerminalFrame(termFrameIndex);
+    if (pauseBtn) {
+      pauseBtn.textContent = termPaused ? "PLAY" : "PAUSE";
+      pauseBtn.setAttribute("aria-label", "Pause or replay demo");
+      pauseBtn.disabled = false;
+    }
+    if (!termPaused) termTimer = setTimeout(runTerminalLoop, 3500);
+    pipelineTimer = setInterval(stepPipeline, 2000);
   }
 
-  renderTerminalFrame(0);
-  termTimer = setTimeout(runTerminalLoop, 3500);
-  setInterval(stepPipeline, 2000);
   pauseBtn?.addEventListener("click", toggleTerminalPause);
+  motionPreference.addEventListener("change", syncMotionPreference);
+  syncMotionPreference();
 });
