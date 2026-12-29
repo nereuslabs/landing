@@ -1,32 +1,19 @@
-# Nereus Landing Page — Design Notes & Verification
+# Nereus website design notes
 
-## 1. Design Rationale (Brief v5)
+## Visual system
 
-1. **Concept**: An assembled press sheet executed in Neo Brutalism — solid 4px/3px abyss-ink outlines, hard offset shadows, overlapping headline strips, and square corners, presenting an honest, build-in-public dev tool.
-2. **Palette (All Sea)**: Foam paper (`#e3f1ee`), abyss ink (`#04202b`), sea-glass aqua (`#5fd1c4`), ocean blue (`#1b6ca8`), shallows (`#9ccbdd`), sea-salt white (`#f6fbfa`), deep water (`#0a3d4f`), and open-water teal (`#0a6b79`). Zero yellow, red, violet, or pure black.
-3. **Typography**: Self-hosted Host Grotesk (`"NeoBrutalismHost"`) throughout for display and body text; system monospace stack strictly for code and terminal displays.
-4. **Hero Demo Script**: Discrete stepped terminal playback (challenge presented → student types moved value error → inverse-video `E0382` error → `RETRY` verdict → Socratic Lighthouse Hint question → student clones sender → `PASS` verdict → topic advances).
-5. **Sandbox Pipeline Visual**: A framed `wasmtime · in-memory` step illustrates the code-check pipeline. The released CLI starts with a mock runner and the Wasmtime and native runners are separate.
-6. **Deliberate Omissions**: No install-and-run hero block (session execution not yet wired), no fake performance claims (<5ms, 15MB), no false test counts, no emojis, no rounded corners, no blurred drop shadows, no marketing fluff.
-7. **Restraint & Seams**: Visible section seams (3px ink lines), paper slips with static tilt (≤ 1.5°), and immediate (0s) control interactions.
-8. **Sandbox Status**: Highlight the shipped Wasmtime runner as part of the terminal MVP, and link to the upstream roadmap for planned work.
-9. **Data-Driven Architecture**: The voyage roadmap and future features list are rendered dynamically from a typed JavaScript array at the top of the script.
-10. **Accessibility & Rigor**: Fully keyboard-operable, visible focus rings, pause/replay control for animations, static frames under `prefers-reduced-motion`, and WCAG AA contrast compliance across all color pairings.
+- The Neo Brutalism layout uses square corners, strong abyss-ink outlines, and hard offset shadows. The CSS in [`assets/css/neo-brutalism.css`](assets/css/neo-brutalism.css) defines the All Sea palette and design tokens.
+- Self-hosted Host Grotesk sets the display and body text. Code and terminal output use the system monospace stack.
+- The [lighthouse](assets/logo.svg) matches the [upstream Nereus asset](https://github.com/nereuslabs/nereus/blob/main/assets/logo.svg).
+- The hero plays a scripted ownership exercise with a compiler error, a Socratic question, and a passing revision. Playback can be paused or replayed. Reduced-motion mode shows a static frame.
+- [`assets/js/main.js`](assets/js/main.js) defines the terminal frames and the data for the roadmap. Check keyboard navigation, focus visibility, reduced motion, and narrow-screen layout when editing them.
 
----
+## Feature status and upstream evidence
 
-## 2. Feature Status & Repository Evidence
-
-| Feature / Claim | Status | Evidence in Repository (`nereuslabs/nereus`) |
-|---|---|---|
-| Domain Models (Profile, Roadmap, Assessment, Verdict) | `SHIPPED` | Defined in `src/models/mod.rs` |
-| Learning-State Enum (`LearningState`) | `IN DEVELOPMENT` | Defined in `src/engine/mod.rs`; transition loop not yet implemented |
-| 4 Specialized Agents (Diagnostic, Coach, Tutor, Examiner) | `IN DEVELOPMENT` | Placeholder structs defined in `src/agents/`; canned responses |
-| Async LLM Client Trait & Offline Stub | `SHIPPED` | Trait `LLMClient` & `StubLLMClient` in `src/llm/mod.rs` |
-| CLI Argument Parser (`clap`) | `SHIPPED` | Implemented in `src/main.rs` (prints lighthouse banner and exits) |
-| Live Session Execution / Event Loop | `IN DEVELOPMENT` | CLI exits after banner; session runtime in progress |
-| Ratatui Terminal UI Cockpit | `PLANNED` | Dependency declared in `Cargo.toml`; no UI code written |
-| SQLite Session Persistence | `PLANNED` | Dependency declared in `Cargo.toml`; persistence logic not started |
-| WebAssembly (WASM) Runner (`wasmtime`) | `SHIPPED` | In `v0.3.0`, `crates/nereus-sandbox/src/wasm.rs` invokes host `rustc` and applies fuel and memory limits to the guest. The missing-toolchain fallbacks return without execution. `crates/nereus-cli/src/lib.rs` initializes the mock runner. |
-| Multi-Provider Cloud LLM (OpenRouter/Anthropic) | `PLANNED` | Trait exists; network clients not yet implemented |
-| Automated Test Suite & CI Workflows | `PLANNED` | `.github/workflows` is currently empty |
+| Area | Evidence and scope |
+| --- | --- |
+| Released terminal alpha | [v0.3.0](https://github.com/nereuslabs/nereus/releases/tag/v0.3.0) publishes Apple Silicon macOS, Linux x86-64, and Windows x86-64 archives. The [tagged CLI](https://github.com/nereuslabs/nereus/blob/v0.3.0/crates/nereus-cli/src/lib.rs) starts a learning session with a mock runner and offers a deterministic offline demo. |
+| Released Wasmtime runner | The [tagged runner](https://github.com/nereuslabs/nereus/blob/v0.3.0/crates/nereus-sandbox/src/wasm.rs) compiles Rust via local `rustc` for `wasm32-wasip1` and runs it with guest memory and fuel limits. Missing-toolchain fallbacks can return without executing. This runner is separate from the CLI's default mock and the native runner. |
+| Rust workspace on `develop` | [`nereus-core`](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-core) defines domain models and learning states, [`nereus-engine`](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-engine) implements session orchestration, and [`nereus-agents`](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-agents) contains six teaching roles. The [LLM](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-llm), [terminal](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-tui), and [SQLite](https://github.com/nereuslabs/nereus/tree/develop/crates/nereus-storage) crates provide supporting implementations. |
+| Browser preview on `develop` | The [standalone browser exercise](https://github.com/nereuslabs/nereus/tree/develop/playground) runs the repository's Rust `checked_add` guest against three preset cases. The website's terminal demo uses scripted playback. Upstream [CI](https://github.com/nereuslabs/nereus/blob/develop/.github/workflows/ci.yml) runs browser tests on pull requests. |
+| Planned work | The [upstream roadmap](https://github.com/nereuslabs/nereus/blob/develop/docs/ROADMAP.md) tracks work in progress and future work, including distributed collaboration and voice exploration. |
