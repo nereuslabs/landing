@@ -1,35 +1,37 @@
-# Nereus Landing Website
+<div align="center">
+  <img src="assets/logo.svg" width="128" height="128" alt="Nereus lighthouse" />
 
-Official landing website for Nereus 2.0 — the terminal-first AI programming mentor written in Rust.
+  <h1>Nereus website</h1>
 
-- **Live URL**: https://nereuslabs.github.io/landing/
-- **Design System**: Neo Brutalism (All-Sea Gamut, Brief v5)
-- **Deployment**: GitHub Pages from `main` branch
+  <p>The project website for Nereus, an open-source, terminal-first programming mentor written in Rust.</p>
 
-## Local Preview
+  <p>
+    <a href="https://nereuslabs.github.io/landing/">Visit the website</a> ·
+    <a href="https://github.com/nereuslabs/nereus">Nereus source</a> ·
+    <a href="https://github.com/nereuslabs/nereus/releases/tag/v0.3.0">Alpha release</a>
+  </p>
+</div>
 
-Open `index.html` in any browser:
-```bash
-open index.html
+## Try Nereus
+
+The website walks through a scripted example of Socratic feedback. Download the [v0.3.0 alpha](https://github.com/nereuslabs/nereus/releases/tag/v0.3.0) to try the offline terminal demo, which uses a mock exercise runner. Download the archive for your platform and verify it using the matching `.sha256` file from the release.
+
+The separate [browser exercise on `develop`](https://github.com/nereuslabs/nereus/tree/develop/playground) runs a bundled Rust guest through WASI Preview 1 from a local checkout. See the [roadmap](https://github.com/nereuslabs/nereus/blob/develop/docs/ROADMAP.md) for planned work.
+
+## Preview the website
+
+From this repository, start a local server with Python 3 and visit `http://127.0.0.1:8000/`.
+
+```sh
+python3 -m http.server --bind 127.0.0.1 8000
 ```
 
-## Structure
+The website uses HTML, CSS, and JavaScript with no build step. GitHub Pages serves the root of `main`.
 
-```text
-landing/
-├── index.html                  # Single-page semantic markup (Sections 4.1 to 4.10)
-├── DESIGN_NOTES.md             # Design rationale & repo feature verification table
-├── assets/
-│   ├── css/
-│   │   └── neo-brutalism.css   # Authoritative Section 3 tokens, font bindings, zero-blur layout
-│   ├── js/
-│   │   └── main.js             # Data-driven roadmap and stepped terminal demo
-│   ├── fonts/                  # Self-hosted Host Grotesk font files (OFL)
-│   ├── logo.svg                # Pixel art lighthouse emblem
-│   └── og-image.svg            # 1200x630 Open Graph card
-└── LICENSE                     # MIT License
-```
+## Contribute
+
+Open [website issues](https://github.com/nereuslabs/landing/issues) and target pull requests at `main`. Preview changes locally and check the page on desktop and a narrow viewport. Read the [design notes](DESIGN_NOTES.md) for the visual system and the upstream evidence behind feature descriptions.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Nereus Labs.
+The site is [MIT-licensed](LICENSE). The bundled [Host Grotesk](https://github.com/Element-Type/HostGrotesk) typeface is distributed under the [SIL Open Font License](assets/fonts/OFL.txt).
