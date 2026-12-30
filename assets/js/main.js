@@ -20,14 +20,14 @@ const ROADMAP_PHASES = [
     status: "SHIPPED",
     statusClass: "status-chip-shipped",
     flagship: true,
-    summary: "v0.2.0 introduced the Rust workspace, terminal cockpit, learning state machine, and Wasmtime exercise runner."
+    summary: "The terminal MVP introduced the Rust workspace, Ratatui cockpit components, learning state machine, and Wasmtime exercise runner."
   },
   {
     phase: "Phase 2",
     title: "Local inference & advanced agents",
     status: "SHIPPED",
     statusClass: "status-chip-shipped",
-    summary: "v0.3.0 added static Rust code inspection, local LLM inference, and the Librarian and Adversary agents."
+    summary: "The v0.3.0 source added static Rust code inspection, local LLM backends, and the Librarian and Adversary agents."
   },
   {
     phase: "Phase 3",

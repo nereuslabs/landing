@@ -77,8 +77,8 @@
             </p>
 
             <div class="hero-cta-bar">
-              <a href="https://github.com/nereuslabs/nereus" target="_blank" rel="noopener" class="nb-btn">
-                Star on GitHub
+              <a href="https://github.com/nereuslabs/nereus/releases/tag/v0.3.0" target="_blank" rel="noopener" class="nb-btn">
+                Download v0.3.0
               </a>
               <a href="https://github.com/nereuslabs/nereus/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" class="nb-btn nb-btn-secondary">
                 Read the architecture
@@ -97,7 +97,7 @@
         <!-- Scripted Terminal Demo (Real DOM text, discrete steps) -->
         <div class="terminal-clipping" id="terminal-demo">
           <div class="terminal-topbar">
-            <span class="terminal-title-text">NEREUS-TUI COCKPIT // EVALUATION FEED</span>
+            <span class="terminal-title-text">NEREUS // EVALUATION WALKTHROUGH</span>
             <div style="display: flex; align-items: center; gap: 12px;">
               <span id="terminal-step-indicator" class="mono" style="font-size: 12px; color: var(--dp-color-field);">[Frame 1/4: Kata Dispatched]</span>
               <button id="term-pause-btn" class="terminal-control-btn" aria-label="Pause or replay demo">PAUSE</button>
@@ -109,7 +109,7 @@
           </div>
 
           <div class="terminal-caption">
-            <span>Concept demo — the cockpit we're building.</span>
+            <span>Scripted walkthrough of a Rust ownership exercise.</span>
             <span class="mono">Language: Rust 2021 · Ownership &amp; Borrowing</span>
           </div>
         </div>
@@ -304,13 +304,13 @@
 
           <div class="ledger-row">
             <div class="ledger-key">State Machine</div>
-            <div class="ledger-val">Learning-state enum modeled in code so the compiler prevents impossible agent states. Transition loop in active progress.</div>
-            <div><span class="status-chip status-chip-development">IN DEVELOPMENT</span></div>
+            <div class="ledger-val">The v0.3.0 offline CLI demo steps through the learning state machine using a mock exercise runner.</div>
+            <div><span class="status-chip status-chip-shipped">SHIPPED</span></div>
           </div>
 
           <div class="ledger-row">
             <div class="ledger-key">LLM Runtime</div>
-            <div class="ledger-val">LLMClient trait with deterministic offline stub for testing without network or API tokens. Live cloud providers planned.</div>
+            <div class="ledger-val">The v0.3.0 CLI uses a deterministic offline stub and supports OpenRouter when configured with an API key.</div>
             <div><span class="status-chip status-chip-shipped">SHIPPED</span></div>
           </div>
 
@@ -322,8 +322,8 @@
 
           <div class="ledger-row">
             <div class="ledger-key">Terminal TUI</div>
-            <div class="ledger-val">Ratatui cockpit with split-pane streaming, live roadmap tree, and keyboard navigation.</div>
-            <div><span class="status-chip status-chip-planned">PLANNED</span></div>
+            <div class="ledger-val">The v0.3.0 source includes the Ratatui cockpit components. The <a href="https://github.com/nereuslabs/nereus/blob/develop/README.md#review-rust-locally">offline cockpit command on <code>develop</code></a> opens a static Rust review.</div>
+            <div><span class="status-chip status-chip-development">ON DEVELOP</span></div>
           </div>
 
           <div class="ledger-row">
